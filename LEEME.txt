@@ -1,0 +1,42 @@
+STUPIDFY 5.2.0 · paquete de aplicación instalable (PWA)
+==========================================================
+
+QUÉ CONTIENE
+  index.html            la app (STUPIDFY completo)
+  manifest.webmanifest  nombre, colores y iconos de la aplicación
+  sw.js                 hace que arranque sin conexión y avisa de versiones nuevas
+  icons/                iconos (pantalla de inicio, 192, 512, adaptable y favicon)
+  _headers              ajustes para Netlify (no hay que tocarlo)
+  .nojekyll             evita que GitHub Pages procese los archivos
+
+PUBLICARLO (hace falta una dirección https; es gratis)
+  Netlify:  entra en app.netlify.com/drop y arrastra ESTA CARPETA (o el zip) completa.
+            Si ya tenías el sitio, ábrelo → Deploys → arrastra la carpeta encima: la dirección no cambia.
+  GitHub Pages:  sube TODOS los archivos de la carpeta al repositorio (también la carpeta icons y los archivos que empiezan por punto),
+            Settings → Pages → rama main, carpeta / (root).
+  Importante: sube la carpeta entera. Con solo index.html la app funciona, pero no se instala ni va sin conexión.
+
+INSTALARLA EN EL IPHONE
+  1. Abre la dirección https en Safari.
+  2. Compartir (cuadrado con flecha) → Añadir a pantalla de inicio → Añadir.
+  3. Abre Stupidfy desde el icono nuevo: se abre a pantalla completa, sin barra de Safari.
+  Android (Chrome): menú ⋮ → Instalar aplicación.   Ordenador (Chrome/Edge): icono de instalar en la barra de direcciones.
+
+TUS DATOS AL PASAR A LA APP INSTALADA (iPhone)
+  La app instalada guarda su biblioteca aparte de Safari. Antes de instalar:
+  en Safari ve a Ajustes → Exportar copia, y en la app instalada Ajustes → Importar copia.
+  (Los audios locales no viajan en la copia: vuelve a añadir los mismos archivos desde la app y se reenlazan solos.)
+
+ACTUALIZAR A UNA VERSIÓN NUEVA
+  Sustituye TODOS los archivos por los del paquete nuevo y publícalo igual que la primera vez.
+  La app instalada lo detecta sola (al abrirla y cada 30 min en uso) y muestra «Hay una versión nueva · Actualizar».
+  También en Ajustes → Aplicación → Buscar actualización.
+
+QUÉ GUARDA SIN CONEXIÓN
+  Solo la propia app y las tipografías. La música en streaming y los podcasts necesitan internet;
+  lo que importes a la biblioteca (audio local) se guarda en el dispositivo como hasta ahora.
+
+SI ALGO FALLA
+  · «Instalar» no aparece: comprueba que la dirección empieza por https y que subiste la carpeta completa.
+  · Sigue viéndose la versión antigua: cierra la app del todo (desliza hacia arriba) y vuelve a abrirla, o Ajustes → Buscar actualización.
+  · Versión del paquete: 5.2.0-4fa84781
