@@ -1,2 +1,2 @@
-# Stupidfy-
+# Stupidfy-complet
 Gestor musca 
