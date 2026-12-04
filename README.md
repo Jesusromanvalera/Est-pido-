@@ -1,2 +1,2 @@
 # Stupidfy-complet
-Gestor musca 
+Gestor música 
