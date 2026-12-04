@@ -1,0 +1,54 @@
+STUPIDFY 5.5.0 · paquete de aplicación instalable (PWA)
+==========================================================
+
+QUÉ CONTIENE
+  index.html            la app (STUPIDFY completo)
+  apple-touch-icon.png  el icono que usa el iPhone para el acceso directo (debe estar junto al index.html)
+  manifest.webmanifest  nombre, colores y iconos de la aplicación
+  sw.js                 hace que arranque sin conexión y avisa de versiones nuevas
+  icons/                iconos (pantalla de inicio, 192, 512, adaptable y favicon)
+  _headers              ajustes para Netlify (no hay que tocarlo)
+  .nojekyll             evita que GitHub Pages procese los archivos
+
+NOVEDADES DE LA 5.5.0
+  · YouTube: solo audio e imagen. STUPIDFY usa el reproductor OFICIAL de YouTube, pero mantiene el vídeo fuera de la pantalla: oyes la pista y ves la portada,
+    el artista y los controles de STUPIDFY, sin la entrada de vídeo. (YouTube no ofrece un modo solo-audio: el vídeo se carga, pero no se muestra.)
+  · Anuncios: con el reproductor oficial no se pueden quitar. Si YouTube pone uno, la ventana aparece sola para que lo veas y lo saltes, y se oculta al terminar.
+    También puedes mostrarla tú desde el menú de la canción («Ver el vídeo de YouTube») o apagar el ajuste.
+  · Los servidores de audio de terceros (5.4.0) siguen existiendo pero APAGADOS: Ajustes → YouTube → «Avanzado: audio por servidores de terceros».
+  · Ajustes → YouTube → «Ocultar el vídeo: solo audio e imagen» (activado). Si lo apagas, vuelve la ventana de vídeo de siempre.
+  · Icono: ahora el iPhone lo busca también en la raíz (apple-touch-icon.png junto al index.html) y en Ajustes → Aplicación hay «Comprobar el icono de la pantalla
+    de inicio», que te dice si tu web lo tiene. Si te sale una letra «S», casi siempre es que subiste solo el HTML: sube TODO el contenido del zip.
+  · Si ya tenías un acceso directo, bórralo y vuelve a añadirlo (iOS guarda el icono viejo). Todo lo demás (podcasts, listas, copias…) queda como estaba.
+
+PUBLICARLO (hace falta una dirección https; es gratis)
+  Netlify:  entra en app.netlify.com/drop y arrastra ESTA CARPETA (o el zip) completa.
+            Si ya tenías el sitio, ábrelo → Deploys → arrastra la carpeta encima: la dirección no cambia.
+  GitHub Pages:  sube TODOS los archivos de la carpeta al repositorio (también la carpeta icons y los archivos que empiezan por punto),
+            Settings → Pages → rama main, carpeta / (root).
+  Importante: sube la carpeta entera. Con solo index.html la app funciona, pero no se instala ni va sin conexión.
+
+INSTALARLA EN EL IPHONE
+  1. Abre la dirección https en Safari.
+  2. Compartir (cuadrado con flecha) → Añadir a pantalla de inicio → Añadir.
+  3. Abre Stupidfy desde el icono nuevo: se abre a pantalla completa, sin barra de Safari.
+  Android (Chrome): menú ⋮ → Instalar aplicación.   Ordenador (Chrome/Edge): icono de instalar en la barra de direcciones.
+
+TUS DATOS AL PASAR A LA APP INSTALADA (iPhone)
+  La app instalada guarda su biblioteca aparte de Safari. Antes de instalar:
+  en Safari ve a Ajustes → Exportar copia, y en la app instalada Ajustes → Importar copia.
+  (Los audios locales no viajan en la copia: vuelve a añadir los mismos archivos desde la app y se reenlazan solos.)
+
+ACTUALIZAR A UNA VERSIÓN NUEVA
+  Sustituye TODOS los archivos por los del paquete nuevo y publícalo igual que la primera vez.
+  La app instalada lo detecta sola (al abrirla y cada 30 min en uso) y muestra «Hay una versión nueva · Actualizar».
+  También en Ajustes → Aplicación → Buscar actualización.
+
+QUÉ GUARDA SIN CONEXIÓN
+  Solo la propia app y las tipografías. La música en streaming y los podcasts necesitan internet;
+  lo que importes a la biblioteca (audio local) se guarda en el dispositivo como hasta ahora.
+
+SI ALGO FALLA
+  · «Instalar» no aparece: comprueba que la dirección empieza por https y que subiste la carpeta completa.
+  · Sigue viéndose la versión antigua: cierra la app del todo (desliza hacia arriba) y vuelve a abrirla, o Ajustes → Buscar actualización.
+  · Versión del paquete: 5.5.0-34f2975c
