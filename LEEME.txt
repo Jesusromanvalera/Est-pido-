@@ -1,6 +1,0 @@
-STUPIDFY — iconos para PWA
-
-Copia la carpeta icons a la raíz del proyecto. Integra la propiedad icons de manifest-icons-snippet.json en tu manifest.json. En el <head> de index.html añade:
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-
-Mantén estas rutas si la carpeta icons está en la raíz del proyecto.
