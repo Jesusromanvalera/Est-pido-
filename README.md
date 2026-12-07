@@ -1,2 +1,0 @@
-# Stupidfy-complet
-Gestor música 
