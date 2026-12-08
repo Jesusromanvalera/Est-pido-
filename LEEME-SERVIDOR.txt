@@ -1,0 +1,88 @@
+STUPIDFY · SERVIDOR PROPIO DE AUDIO DE YOUTUBE (versión 1.0, para STUPIDFY 5.6)
+=============================================================================
+
+PARA QUÉ SIRVE
+  Un pequeño programa de Python que se queda encendido en un ordenador de casa (o un NAS, o una Raspberry Pi). Cuando STUPIDFY quiere poner una canción de
+  YouTube, se la pide a ese programa: él saca SOLO el audio con yt-dlp y se lo sirve a la app. Resultado:
+    · sin anuncios y sin vídeo,
+    · suena con la pantalla bloqueada (es un audio normal, como el resto de la música),
+    · se puede avanzar y retroceder,
+    · puedes DESCARGAR canciones de YouTube a la app para oírlas sin red.
+  Si el servidor está apagado, STUPIDFY sigue funcionando como siempre (reproductor oficial de YouTube).
+
+LO QUE NECESITAS
+  1. Python 3.8 o superior.                                         (python3 --version)
+  2. yt-dlp:                                                        pip install -U yt-dlp
+  3. Una dirección HTTPS para llegar al servidor desde el iPhone (ver "HTTPS" más abajo). No hace falta ffmpeg.
+
+PUESTA EN MARCHA (5 minutos)
+  1. Copia stupidfy-audio-server.py a una carpeta del ordenador.
+  2. Comprueba que todo va bien:                python3 stupidfy-audio-server.py --selftest
+     (descarga un vídeo de prueba de 19 s; debe decir "Descarga de prueba correcta").
+  3. Arráncalo:                                 python3 stupidfy-audio-server.py
+     Te muestra tu CLAVE (la guarda también en stupidfy-key.txt, junto al script). Déjalo abierto.
+  4. Dale una dirección HTTPS (siguiente apartado).
+  5. En STUPIDFY: Ajustes → YouTube → "Mi servidor de audio": escribe la dirección y la clave. La app lo prueba sola (conexión, clave, yt-dlp, un audio de
+     prueba y que el iPhone lo abre). Si todo sale con ✓, ya está.
+
+HTTPS (OBLIGATORIO PARA EL iPHONE)
+  Safari no deja que una app en https hable con una dirección http. Dos formas sencillas y gratuitas:
+
+  A) Cloudflare Tunnel (cualquier red, sin abrir puertos del router)
+       - Instala "cloudflared" (cloudflare.com → Zero Trust → Tunnels).
+       - Prueba rápida:   cloudflared tunnel --url http://localhost:8787
+         Te da una dirección https://algo.trycloudflare.com (cambia cada vez que lo arrancas).
+       - Para una dirección fija necesitas un dominio propio en Cloudflare: crea un túnel con nombre y apúntalo a http://localhost:8787.
+
+  B) Tailscale (solo tus dispositivos; no es público)
+       - Instala Tailscale en el ordenador y en el iPhone (misma cuenta).
+       - En el ordenador:   tailscale serve --https=443 localhost:8787
+         La dirección es https://NOMBRE-DEL-EQUIPO.TU-RED.ts.net (la muestra el comando). El iPhone solo llega si Tailscale está activo.
+
+OPCIONES DEL SERVIDOR
+  --port 8787            puerto (por defecto 8787)
+  --host 127.0.0.1       en qué dirección escucha. Por defecto solo el propio equipo (el túnel se conecta ahí). No pongas 0.0.0.0 sin clave.
+  --key CLAVE            fija la clave (si no, se crea una al azar). También vale la variable STUPIDFY_KEY.
+  --no-key               sin clave (solo para probar en una red de confianza).
+  --cache carpeta        dónde guarda los audios (por defecto "cache", junto al script).
+  --max-cache-mb 1500    tamaño máximo de la caché; al pasarse se borran los más antiguos.
+  --max-file-mb 200      tamaño máximo de un audio.
+  --slots 2              descargas a la vez.
+  --cookies cookies.txt  cookies de YouTube (ver "Problemas").
+  --origin URL           permite solo ese origen (por ejemplo https://tuapp.netlify.app). Por defecto cualquiera: la clave protege el acceso.
+  --selftest / --version
+
+CÓMO FUNCIONA POR DENTRO
+  GET /health         estado (sin clave: no revela nada sensible).
+  GET /audio/<id>     el audio del vídeo <id> (11 caracteres). Si no está en la caché, lo descarga con yt-dlp (la primera vez tarda unos segundos);
+                      admite "Range" (necesario para Safari), HEAD y descarga completa.
+  GET /warm/<id>      lo prepara en segundo plano: STUPIDFY lo pide para la canción siguiente y así no hay hueco entre canciones.
+  La clave va en ?key=... (el reproductor del navegador no puede enviar cabeceras) o en la cabecera X-Api-Key. Por eso conviene HTTPS.
+  Los fallos se recuerdan 45 s para no insistir a YouTube.
+
+PROBLEMAS FRECUENTES
+  "YouTube pide iniciar sesión / confirmar que no eres un robot"
+      Pasa sobre todo cuando el servidor está en internet (VPS, nube): YouTube desconfía de esas IP. En un ordenador de casa suele ir bien.
+      Si te pasa: exporta las cookies de una sesión de YouTube a cookies.txt (extensión "Get cookies.txt LOCALLY") y arranca con --cookies cookies.txt.
+      Ojo: usar tu cuenta con yt-dlp puede acabar en restricciones de esa cuenta. Mejor una cuenta secundaria.
+  "yt-dlp no pudo sacar el audio"
+      YouTube cambia a menudo. Actualiza:   pip install -U yt-dlp
+  "No se pudo conectar"
+      ¿Está arrancado el servidor? ¿Funciona el túnel? ¿La dirección empieza por https://? Abre la dirección en Safari: debe mostrar
+      "STUPIDFY · servidor de audio".
+  "La clave no coincide"
+      Mira la línea CLAVE: al arrancar, o el archivo stupidfy-key.txt. La app solo admite letras, números, guion y guion bajo.
+  Vídeos con restricción de edad, privados, retirados, directos y estrenos: no se pueden sacar (el servidor explica el motivo).
+
+SEGURIDAD
+  · Guarda tu clave como una contraseña. Quien tenga la dirección y la clave puede usar tu servidor y tu conexión.
+  · La dirección y la clave se guardan solo en el dispositivo y NO van en las copias de seguridad de STUPIDFY.
+  · No expongas el servidor en internet sin clave ni HTTPS.
+
+AVISO LEGAL
+  Es para uso personal. Las condiciones de uso de YouTube no permiten descargar su contenido: úsalo solo con lo que tengas derecho a oír.
+  Este programa no tiene relación con YouTube ni con Google.
+
+LO QUE NO SE HA PODIDO PROBAR
+  El servidor se probó con un yt-dlp simulado (sin red) y con el navegador automatizado: rutas, clave, caché, Range, errores y descargas simultáneas.
+  No se ha probado contra YouTube real ni en un iPhone real, ni con Cloudflare Tunnel/Tailscale reales.
